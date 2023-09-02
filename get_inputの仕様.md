@@ -4,14 +4,6 @@
 - 本サービスが提供する実行環境で`get_input()`を実行すると、`実行`と`提出`でそれぞれに応じた標準入力を受け取ることができる。
 - 各courseリポジトリの`part/problems/nnn.md`のテストケースにおける`input=`の形式によって異なる動作をする。
 
-### 実行時
-
-コンソール画面にてinputエリアが表示され、標準入力を受け取ることができる。
-
-### 提出時
-
-`part/problems/nnn.md`のテストケースにおけるinputを標準入力として受け取ることができる。
-
 ## inputが取れる型
 `input = <type>`とすることでget_input()の挙動を制御することができる。
 例えば、"my name is shuya"を標準入力として与えるとき、`input = str`であれば
@@ -35,3 +27,45 @@ print(greet)
 - list of str
 - list of number
 - list of boolean
+
+## 仕様
+### 実行時
+
+コンソール画面にてinputエリアが表示され、標準入力を受け取ることができる。
+
+#### 例
+```python
+name1 = get_input()
+name2 = get_input()
+```
+とすることで一つinputエリアが表示され、標準入力を一つ入力した後enterを押せば、もう一度inputエリアが表示される。
+
+### 提出時
+
+`part/problems/nnn.md`のテストケースにおけるinputを標準入力として受け取ることができる。
+#### jsonのフォーマット
+<pre>
+input = <type>
+```json
+[
+	{
+		"input": [],
+		"output": []
+  	},
+]
+```
+</pre>
+
+#### 自動生成について
+上記にのinputキーの個数に応じて、実行環境のエディタ上にget_inputが自動生成される。
+
+#### inputキーにおけるvalueの個数に応じた仕様
+
+inputのvalueにおけるリストの要素は、標準入力における一つの変数に相当する。
+つまり、get_inputの戻り値は常に一つである。
+
+#### outputキーにおけるvalueの個数に応じた仕様
+outputのvalueにおけるリストの要素は、標準出力における一行に相当する。
+
+#### テンプレート
+例について、[template](https://github.com/conea0/python-basic-course/tree/template/template)を参照すること。
