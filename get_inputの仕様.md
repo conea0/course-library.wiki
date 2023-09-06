@@ -45,9 +45,23 @@ print(greet)
 | false **or** 0 | false |
 
 - list of str
-"
+
+| value | converted |
+| :-: | :-: |
+| "1 2 3" | ["1", "2", "3"] |
+| "apple banana" | ["apple", "banana"] |
+| "'apple banana'" | ["apple banana"] |
+
 - list of number
+
+| value | converted |
+| :-: | :-: |
+| "1 2 3" | ["1", "2", "3"] |
+
 - list of boolean
+| value | converted |
+| :-: | :-: |
+| "true false 1" | [true, false, true] |
 
 ## 仕様
 ### 実行時
