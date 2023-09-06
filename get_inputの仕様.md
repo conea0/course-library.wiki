@@ -59,6 +59,7 @@ print(greet)
 | "1 2 3" | ["1", "2", "3"] |
 
 - list of boolean
+
 | value | converted |
 | :-: | :-: |
 | "true false 1" | [true, false, true] |
