@@ -21,10 +21,31 @@ print(greet)
 となる。
 ### 一覧
 
-- str
+- str　
+
+| value | converted |
+| :-: | :-: |
+| "1" **or** 1 | "1" or str(1) |
+| "shuya" | "shuya" |
+| "i am shuya" | "i am shuya" |
+
 - number
+
+| value | converted |
+| :-: | :-: |
+| 1 | 1 |
+| -23 | -23 |
+| 4.56 | 4.56 |
+
 - boolean
+
+| value | converted |
+| :-: | :-: |
+| true **or** 1 | true |
+| false **or** 0 | false |
+
 - list of str
+"
 - list of number
 - list of boolean
 
