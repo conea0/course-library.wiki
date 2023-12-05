@@ -3,33 +3,31 @@
 mockは@/mock/indexから全てimportできる。
 
 - [front api 設計書](#front-api-設計書)
-	- [part](#part)
-		- [type Part](#type-part)
-		- [function getAllParts](#function-getallparts)
-		- [function getAllPartsMock](#function-getallpartsmock)
-	- [Unit](#unit)
-		- [type Unit](#type-unit)
-		- [function getAllUnits](#function-getallunits)
-		- [function getAllUnitsMock](#function-getallunitsmock)
-	- [Problem](#problem)
-		- [type ProblemStatus](#type-problemstatus)
-		- [type Problem](#type-problem)
-		- [type Testcase](#type-testcase)
-		- [getAllProblems](#getallproblems)
-		- [getAllProblemsMock](#getallproblemsmock)
-		- [function getProblem](#function-getproblem)
+  - [part](#part)
+    - [type Part](#type-part)
+    - [function getAllParts](#function-getallparts)
+    - [function getAllPartsMock](#function-getallpartsmock)
+  - [Unit](#unit)
+    - [type Unit](#type-unit)
+    - [function getAllUnits](#function-getallunits)
+    - [function getAllUnitsMock](#function-getallunitsmock)
+  - [Problem](#problem)
+    - [type ProblemStatus](#type-problemstatus)
+    - [type Problem](#type-problem)
+    - [type Testcase](#type-testcase)
+    - [getAllProblems](#getallproblems)
+    - [getAllProblemsMock](#getallproblemsmock)
+    - [function getProblem](#function-getproblem)
 
 ## part
 
 ### type Part
 
 ```typescript
-interface Part {
+export interface PartProps {
   id: number;
-  name: string;
-  // partの名前が入る
+  partNumber: number;
   status: number;
-  // そのパートに属するユニットの完了数
 }
 ```
 
@@ -56,19 +54,19 @@ const getAllPartsMock = (userId: number): Part[]
 ### type Unit
 
 ```typescript
-interface Unit {
+export interface UnitProps {
   id: number;
   name: string;
+  unitNumber: number;
+  problemCount: number;
   status: number;
-  partId: number;
-  // そのユニットに属する問題の完了数
 }
 ```
 
 ### function getAllUnits
 
 ```typescript
-const getAllUnits = (userId: number, partId: number): Unit[]
+const getAllUnits = (partId: number): Unit[]
 ```
 
 partId に属するユニットを全て返す。
@@ -76,7 +74,7 @@ partId に属するユニットを全て返す。
 ### function getAllUnitsMock
 
 ```typescript
-const getAllUnitsMock = (userId: number, partId: number): Unit[]
+const getAllUnitsMock = (partId: number): Unit[]
 ```
 
 ## Problem
@@ -84,20 +82,15 @@ const getAllUnitsMock = (userId: number, partId: number): Unit[]
 ### type ProblemStatus
 
 ```typescript
-interface ProblemStatus {
+export type problemProps = {
   id: number;
-  partId: number;
-  unitId: number;
-  problemNumber: number;
   completed: boolean;
-  // その問題が完了しているかどうか
-  // 未着手または不正解であればfalse
   invalid: boolean;
-  // その問題が不正解であるかどうか
-  // 正解であればfalse
   submitted: boolean;
-  // 正解不正解に関わらず、その問題を提出したかどうか
-}
+  part: number;
+  unit: number;
+  problemNumber: number;
+};
 ```
 
 ### type Problem
@@ -122,7 +115,7 @@ interface Testcase {
 ### getAllProblems
 
 ```typescript
-const getAllProblems = (userId: number, partId: number, unitId: number): ProblemStatus[]
+const getAllProblems = (unitId: number): ProblemStatus[]
 ```
 
 partId, unitId に属する問題を全て返す。
@@ -130,7 +123,7 @@ partId, unitId に属する問題を全て返す。
 ### getAllProblemsMock
 
 ```typescript
-const getAllProblemsMock = (userId: number, partId: number, unitId: number): ProblemStatus[]
+const getAllProblemsMock = (unitId: number): ProblemStatus[]
 ```
 
 ### function getProblem
