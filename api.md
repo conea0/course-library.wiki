@@ -1,20 +1,21 @@
 # front api 設計書
 
 - [front api 設計書](#front-api-設計書)
-  - [part](#part)
-    - [type Part](#type-part)
-    - [function getAllParts](#function-getallparts)
-    - [function getAllPartsMock](#function-getallpartsmock)
-  - [Unit](#unit)
-    - [type Unit](#type-unit)
-    - [function getAllUnits](#function-getallunits)
-    - [function getAllUnitsMock](#function-getallunitsmock)
-  - [Problem](#problem)
-    - [type Problem](#type-problem)
-    - [type Problem](#type-problem-1)
-    - [type Testcase](#type-testcase)
-    - [function getProblem](#function-getproblem)
-    - [function getProblemMock](#function-getproblemmock)
+	- [part](#part)
+		- [type Part](#type-part)
+		- [function getAllParts](#function-getallparts)
+		- [function getAllPartsMock](#function-getallpartsmock)
+	- [Unit](#unit)
+		- [type Unit](#type-unit)
+		- [function getAllUnits](#function-getallunits)
+		- [function getAllUnitsMock](#function-getallunitsmock)
+	- [Problem](#problem)
+		- [type ProblemStatus](#type-problemstatus)
+		- [type Problem](#type-problem)
+		- [type Testcase](#type-testcase)
+		- [getAllProblems](#getallproblems)
+		- [getAllProblemsMock](#getallproblemsmock)
+		- [function getProblem](#function-getproblem)
 
 ## part
 
@@ -78,7 +79,7 @@ const getAllUnitsMock = (userId: number, partId: number): Unit[]
 
 ## Problem
 
-### type Problem
+### type ProblemStatus
 
 ```typescript
 interface ProblemStatus {
@@ -116,16 +117,24 @@ interface Testcase {
 }
 ```
 
+### getAllProblems
+
+```typescript
+const getAllProblems = (userId: number, partId: number, unitId: number): ProblemStatus[]
+```
+
+partId, unitId に属する問題を全て返す。
+
+### getAllProblemsMock
+
+```typescript
+const getAllProblemsMock = (userId: number, partId: number, unitId: number): ProblemStatus[]
+```
+
 ### function getProblem
 
 ```typescript
-const getProblem = (userId: number, partId: number, unitId: number, problemNumber: number): Problem
+const getProblem = (partId: number, unitId: number, problemNumber: number): Problem
 ```
 
-partId, unitId, problemNumber に対応する問題を返す。
-
-### function getProblemMock
-
-```typescript
-const getProblemMock = (userId: number, partId: number, unitId: number, problemNumber: number): Problem
-```
+partId, unitId, problemNumber に対応する問題のコンテンツを返す。
