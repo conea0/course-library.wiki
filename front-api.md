@@ -17,7 +17,7 @@ mockは@/mock/indexから全てimportできる。
     - [type Testcase](#type-testcase)
     - [getAllProblems](#getallproblems)
     - [getAllProblemsMock](#getallproblemsmock)
-    - [function getProblem](#function-getproblem)
+    - [function getProblemContent](#function-getproblemcontent)
 
 ## part
 
@@ -126,10 +126,10 @@ partId, unitId に属する問題を全て返す。
 const getAllProblemsMock = (unitId: number): ProblemStatus[]
 ```
 
-### function getProblem
+### function getProblemContent
 
 ```typescript
-const getProblem = (partId: number, unitId: number, problemNumber: number): Problem
+const getProblemContent = (partNumber: number, unitNumber: number, problemNumber: number): Problem
 ```
 
 partId, unitId, problemNumber に対応する問題のコンテンツを返す。
