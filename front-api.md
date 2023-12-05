@@ -23,7 +23,7 @@
 
 ```typescript
 interface Part {
-  id: string;
+  id: number;
   name: string;
   // partの名前が入る
   status: number;
@@ -55,7 +55,7 @@ const getAllPartsMock = (userId: number): Part[]
 
 ```typescript
 interface Unit {
-  id: string;
+  id: number;
   name: string;
   status: number;
   partId: number;
@@ -83,7 +83,7 @@ const getAllUnitsMock = (userId: number, partId: number): Unit[]
 
 ```typescript
 interface ProblemStatus {
-  id: string;
+  id: number;
   partId: number;
   unitId: number;
   problemNumber: number;
