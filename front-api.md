@@ -1,5 +1,7 @@
 # front api 設計書
 
+mockは@/mock/indexから全てimportできる。
+
 - [front api 設計書](#front-api-設計書)
 	- [part](#part)
 		- [type Part](#type-part)
