@@ -15,8 +15,8 @@ mock は@/mock/index から全て import できる。
     - [type ProblemStatus](#type-problemstatus)
     - [type Problem](#type-problem)
     - [type Testcase](#type-testcase)
-    - [getAllProblems](#getallproblems)
-    - [getAllProblemsMock](#getallproblemsmock)
+    - [function getAllProblems](#function-getallproblems)
+    - [function getAllProblemsMock](#function-getallproblemsmock)
     - [function getProblemContent](#function-getproblemcontent)
   - [マイページ](#マイページ)
     - [function getAllInvalidProblems](#function-getallinvalidproblems)
@@ -117,7 +117,7 @@ interface Testcase {
 }
 ```
 
-### getAllProblems
+### function getAllProblems
 
 ```typescript
 const getAllProblems = (unitId: number): ProblemStatus[]
@@ -125,7 +125,7 @@ const getAllProblems = (unitId: number): ProblemStatus[]
 
 partId, unitId に属する問題を全て返す。
 
-### getAllProblemsMock
+### function getAllProblemsMock
 
 ```typescript
 const getAllProblemsMock = (unitId: number): ProblemStatus[]
