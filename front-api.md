@@ -1,6 +1,6 @@
 # front api 設計書
 
-mockは@/mock/indexから全てimportできる。
+mock は@/mock/index から全て import できる。
 
 - [front api 設計書](#front-api-設計書)
   - [part](#part)
@@ -18,6 +18,11 @@ mockは@/mock/indexから全てimportできる。
     - [getAllProblems](#getallproblems)
     - [getAllProblemsMock](#getallproblemsmock)
     - [function getProblemContent](#function-getproblemcontent)
+  - [マイページ](#マイページ)
+    - [function getAllInvalidProblems](#function-getallinvalidproblems)
+    - [function getAllInvalidProblemsMock](#function-getallinvalidproblemsmock)
+    - [function getNextProblem](#function-getnextproblem)
+    - [function getNextProblemMock](#function-getnextproblemmock)
 
 ## part
 
@@ -133,3 +138,33 @@ const getProblemContent = (partNumber: number, unitNumber: number, problemNumber
 ```
 
 partId, unitId, problemNumber に対応する問題のコンテンツを返す。
+
+## マイページ
+
+### function getAllInvalidProblems
+
+```typescript
+const getAllInvalidProblems = (userId: number): ProblemStatus[]
+```
+
+userId に属する invalid な問題を全て返す。
+
+### function getAllInvalidProblemsMock
+
+```typescript
+const getAllInvalidProblemsMock = (userId: number): ProblemStatus[]
+```
+
+### function getNextProblem
+
+```typescript
+const getNextProblem = (userId: number): ProblemStatus
+```
+
+userId に属する次に解くべき問題を返す。
+
+### function getNextProblemMock
+
+```typescript
+const getNextProblemMock = (userId: number): ProblemStatus
+```
