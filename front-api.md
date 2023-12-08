@@ -86,6 +86,12 @@ partId に属するユニットを全て返す。
 const getAllUnitsMock = (partId: number): Unit[]
 ```
 
+### function getText
+
+```typescript
+const getText = (unitNumber: number): string
+```
+
 ## Problem
 
 ### type ProblemStatus
