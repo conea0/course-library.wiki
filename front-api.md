@@ -36,7 +36,7 @@ mock は@/mock/index から全て import できる。
 export interface PartProps {
   id: number;
   partNumber: number;
-  status: number;
+  status: number; // 0〜100で進捗率を返す
 }
 ```
 
