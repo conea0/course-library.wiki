@@ -23,6 +23,10 @@ mock は@/mock/index から全て import できる。
     - [function getAllInvalidProblemsMock](#function-getallinvalidproblemsmock)
     - [function getNextProblem](#function-getnextproblem)
     - [function getNextProblemMock](#function-getnextproblemmock)
+- [uri 設計](#uri-設計)
+  - [part 一覧ページ](#part-一覧ページ)
+  - [unit 一覧ページ](#unit-一覧ページ)
+  - [問題を解く画面](#問題を解く画面)
 
 ## part
 
@@ -168,3 +172,17 @@ userId に属する次に解くべき問題を返す。
 ```typescript
 const getNextProblemMock = (userId: number): ProblemStatus
 ```
+
+# uri 設計
+
+## part 一覧ページ
+
+- /{partId}
+
+## unit 一覧ページ
+
+- /{partId}/{unitId}
+
+## 問題を解く画面
+
+- /{partId}/{unitId}/{problemNumber}
