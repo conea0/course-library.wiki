@@ -181,14 +181,18 @@ const getNextProblemMock = (userId: number): ProblemStatus
 
 # uri 設計
 
-## part 一覧ページ
+## unit 一覧ページ
 
 - /{partId}
 
-## unit 一覧ページ
+## 問題 一覧ページ
 
-- /{partId}/{unitId}
+- /{partId}/{unitId}/problems
+
+## 解説文読むページ
+
+- /{partId}/{unitId}/content
 
 ## 問題を解く画面
 
-- /{partId}/{unitId}/{problemNumber}
+- /{partId}/{unitId}/problems/{problemNumber}
