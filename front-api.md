@@ -43,7 +43,7 @@ export interface PartProps {
 ### function getAllParts
 
 ```typescript
-const getAllParts = (userId: number): Part[]
+const getAllParts = (): Part[]
 ```
 
 パートを全て返す。
@@ -51,7 +51,7 @@ const getAllParts = (userId: number): Part[]
 ### function getAllPartsMock
 
 ```typescript
-const getAllPartsMock = (userId: number): Part[]
+const getAllPartsMock = (): Part[]
 ```
 
 以下の userId でモックデータを返す。
